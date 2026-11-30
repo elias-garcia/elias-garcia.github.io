@@ -10,11 +10,25 @@ profile:
   feedTitle: "{name}: {page}"
   # The CV PDF's document title.
   cvTitle: "{name} — CV"
+  # The downloaded CV's file name, before its extension; {name} has no
+  # accents, and a hyphen for each run of anything but letters and digits.
+  cvFile: "{name}-CV"
   # The site's share image, described.
   shareAlt: "{name}, {role}"
   about:
-    - I've spent nine years building products end to end, from real-time data pipelines and APIs to the interfaces on top. Most recently I led engineering at Vesu, a lending protocol on Starknet. Before that, four years at Polygon Labs, leading the frontend of Polygon zkEVM and the team behind Polygon ID.
-    - These days I'm also exploring how AI agents change the way small teams ship. This site is where I keep the projects and notes.
+    - "I'm a software engineer with 9 years of experience, mostly on the frontend, side by side with product and design. I like owning a feature from the first sketch to production, so in most roles I've also built the backend services and data behind it. Over the last 6 years, in Web3, I moved into technical leadership, mentoring engineers while staying hands-on. These days I'm focused on AI agents across the development pipeline: design, implementation, code review and shipping."
+  # Groups of skills: the CV PDF and /cv.md only, not Home.
+  skills:
+    - label: Frontend
+      text: TypeScript, JavaScript, React, Next.js, Vite, Astro, Angular, HTML, CSS, Vitest, Playwright.
+    - label: Backend and Infra
+      text: Node.js, NestJS, Python, PostgreSQL, MongoDB, REST APIs, AWS, Docker, CI/CD.
+    - label: Web3
+      text: Ethereum, Starknet, DeFi, Solidity, viem, wagmi.
+    - label: AI
+      text: Claude, Orca, LLM agents, MCP servers, agent skills and plugins.
+    - label: Languages
+      text: Spanish (native), English (fluent).
   contact:
     - label: Email
       text: eliasgarciadev@gmail.com

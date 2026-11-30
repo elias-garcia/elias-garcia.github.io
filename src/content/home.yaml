@@ -22,3 +22,5 @@ home:
   present: Now
   # The work section's title in the Markdown CV.
   experience: Experience
+  # The CV's last section; Home doesn't show the skills.
+  skills: Skills
