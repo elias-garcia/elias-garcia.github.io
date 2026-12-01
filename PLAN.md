@@ -88,8 +88,7 @@ One page per step. Each step builds the components that page needs (DESIGN.md §
 
 ## Content still missing
 
-- The posts marked `draft: true`.
-- Public links for both projects (a `link` in each entry, TODOs there).
+- Posts and projects. The placeholder posts and projects are gone; only the prose reference post is left, as a draft. Until the first post is published, Writing, its nav item, its pages and Home's Writing section aren't built, and the header is the logo and search; until the first project, Home has no Projects section. `src/content/projects/` doesn't exist until then (git keeps no empty folders), so every build warns that the collection's folder is missing; it's harmless, and the first project file creates it. When the first post is published, the accessibility check runs a post's states (footnotes, heading anchor, Copy page) on it and search's results states again. `vercel.json` still redirects `/projects` to `/#projects`, which lands at the top of Home until a project brings the anchor back. No `/writing` → `/` redirect, though DESIGN.md §8 asks for one when Writing empties: that is for links that existed, and the live site (the old single-page app on `main`) never had a `/writing`; Vercel applies redirects before files, so it would also hide Writing once the first post is published.
 
 ## Going live
 
