@@ -46,9 +46,9 @@ test("arrowTail keeps the last word of a sentence with the arrow", () => {
 });
 
 test("arrowTail breaks an address after its last dot, slash, hyphen or @", () => {
-  assert.deepEqual(arrowTail("github.com/elias-garcia"), {
-    start: "github.com/elias-",
-    end: "garcia",
+  assert.deepEqual(arrowTail("github.com/zoe-muller"), {
+    start: "github.com/zoe-",
+    end: "muller",
   });
   assert.deepEqual(arrowTail("someone@example.com"), {
     start: "someone@example.",
