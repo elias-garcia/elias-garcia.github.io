@@ -16,17 +16,20 @@ profile:
   # The site's share image, described.
   shareAlt: "{name}, {role}"
   about:
-    - "I'm a software engineer with 9 years of experience, mostly on the frontend, side by side with product and design. I like owning a feature from the first sketch to production, so in most roles I've also built the backend services and data behind it. Over the last 6 years, in Web3, I moved into technical leadership, mentoring engineers while staying hands-on. These days I'm focused on AI agents across the development pipeline: design, implementation, code review and shipping."
+    - "I'm a software engineer with 9 years of experience. Most of my work has been on the frontend, side by side with product and design, but I usually own features from idea to production, including the backend services and data behind them. Over the last 6 years, in Web3, I've moved into technical leadership, mentoring engineers while staying hands-on."
+    - "More recently, I've been working on agentic engineering, designing workflows where AI coding agents take a task from an issue to a reviewed pull request without lowering the quality of what reaches production."
   # Groups of skills: the CV PDF and /cv.md only, not Home.
   skills:
     - label: Frontend
-      text: TypeScript, JavaScript, React, Next.js, Vite, Astro, Angular, HTML, CSS, Vitest, Playwright.
-    - label: Backend and Infra
-      text: Node.js, NestJS, Python, PostgreSQL, MongoDB, REST APIs, AWS, Docker, CI/CD.
+      text: TypeScript, JavaScript, React, Next.js, Angular, Redux, Tailwind CSS, accessibility, i18n.
+    - label: Backend
+      text: Node.js, Express, NestJS, Python, PostgreSQL, MongoDB, REST APIs.
+    - label: Tooling
+      text: Vite, Vitest, Jest, Playwright, Cypress, Docker, AWS, CI/CD (GitHub Actions, Jenkins).
     - label: Web3
       text: Ethereum, Starknet, DeFi, Solidity, viem, wagmi.
     - label: AI
-      text: Claude, Orca, LLM agents, MCP servers, agent skills and plugins.
+      text: Agentic engineering, Claude, Orca, T3 Code, MCP servers, agent skills and plugins.
     - label: Languages
       text: Spanish (native), English (fluent).
   contact:
