@@ -7,7 +7,7 @@ search:
   # The input's placeholder and label: the second when there are no posts.
   input:
     label: Search posts
-    labelNothing: Search the site
+    labelWithoutPosts: Search the site
   clear: Clear
   results: Results
   goTo: Go to
@@ -30,7 +30,7 @@ search:
   # posts, like the input.
   noResults:
     title: No posts match “{query}”
-    titleNothing: Nothing matches “{query}”
+    titleWithoutPosts: Nothing matches “{query}”
     hint: Try a topic I write about, or suggest this one.
     # Without posts there are no topics to offer and nothing to suggest.
     hintWithoutPosts: Try another word, or send me an email.
