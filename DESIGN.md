@@ -30,11 +30,11 @@ This is the source of truth for the site's rules. The design itself is the canva
 
 ### 2.1 Colour
 
-The **zinc** and **indigo** palettes only, plus one step of our own, **zinc-450** (`#85858F`, see the rules below), 14 tokens, each with a light and a dark value. Dark mode follows `prefers-color-scheme`; there is no manual toggle.
+The **zinc** palette and one **accent** palette only, plus one step of our own, **zinc-450** (`#85858F`, see the rules below), 14 tokens, each with a light and a dark value. Dark mode follows `prefers-color-scheme`; there is no manual toggle.
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--bg` | white | zinc-950 | Page; also text on indigo fills and on the dark skip link |
+| `--bg` | white | zinc-950 | Page; also text on accent fills and on the dark skip link |
 | `--surface` | zinc-50 | zinc-900 | Previews, code blocks, card hover |
 | `--control` | zinc-100 | zinc-800 | Buttons, chips, search icon tiles |
 | `--control-hover` | zinc-200 | zinc-700 | Button and chip hover |
@@ -43,10 +43,10 @@ The **zinc** and **indigo** palettes only, plus one step of our own, **zinc-450*
 | `--text` | zinc-900 | zinc-100 | Titles, names, primary text |
 | `--text-2` | zinc-600 | zinc-400 | Body copy, descriptions, button labels |
 | `--text-3` | zinc-500 | zinc-450 (`#85858F`, our added step) | Dates, metadata, captions, placeholders |
-| `--accent` | indigo-600 | indigo-400 | Current page, selected chip, links in prose |
-| `--tint` | indigo-50 | indigo-950 | Selected chip, active search row |
-| `--tint-strong` | indigo-100 | indigo-900 | Text selection (`::selection`) |
-| `--accent-line` | indigo-300 | indigo-700 | Underline under links in prose |
+| `--accent` | 600, or 700 (rule below) | 400 | Current page, selected chip, links in prose |
+| `--tint` | 50 | 950 | Selected chip, active search row |
+| `--tint-strong` | 100 | 900 | Text selection (`::selection`) |
+| `--accent-line` | 300 | 700 | Underline under links in prose |
 | `--scrim` | zinc-950 at 18% | black at 55% | Behind the search dialog and the image viewer card |
 | `--viewer-bg` | black | black | Phone image viewer backdrop (the viewer is dark in both themes) |
 | `--viewer-text` | zinc-100 | zinc-100 | Phone viewer caption title, icons, active dot |
@@ -54,7 +54,10 @@ The **zinc** and **indigo** palettes only, plus one step of our own, **zinc-450*
 | `--viewer-control` | white at 12% | white at 12% | Phone viewer round buttons |
 | `--viewer-dot` | white at 32% | white at 32% | Phone viewer inactive dots (decorative) |
 
+**The accent palette is `site.accent`** (§8, Site settings); indigo is the default. It is one of the 17 colour palettes of Tailwind's colour table (red, orange, amber, yellow, lime, green, emerald, teal, cyan, sky, blue, indigo, violet, purple, fuchsia, pink, rose); the neutrals stay zinc. The accent rows above and `--code-literal` (800 light, 200 dark; §3, Prose, Code blocks) are steps of that palette, written into `tokens.css` as sRGB hex by `npm run accent`, which every build runs first. The logo, the favicon, the app icons and the share images follow them.
+
 Rules:
+- **The light accent step:** 600 when it reaches 4.5:1 as text on `--bg`, on `--surface` and on `--tint`, which accent text sits on (links, code on a code block, the selected chip); otherwise 700. With Tailwind 4.3.5 that is 600 for blue, indigo, violet and purple and 700 for the others. The build fails if neither step passes. Every palette then reads: the light accent at least 4.7:1, the dark accent (400) at least 5.6:1 on `--bg` and `--surface` and 5.1:1 on its tint, the code literals at least 6.5:1.
 - **Dark text greys mirror light's contrast, not its step numbers.** Light is 17.7 / 7.7 / 4.8 (titles, descriptions, dates). In dark, `--text-2` is zinc-400 (7.6:1): zinc-300 (13.5:1) read as white beside the titles. **`--text-3` in dark is zinc-450 (`#85858F`), a step we add to the scale, the only one the zinc palette doesn't have:** dates need a grey fainter than descriptions, zinc-500 fails on a dark page (4.1:1; 3.7:1 on `--surface`), and every grey palette has the same gap between its 400 and 500 steps. Zinc-450 sits between them with zinc's tint: 5.5:1 on `--bg`, 4.9:1 on `--surface`. It is the faintest value that passes on both; don't go darker.
 - `--text-3` sits only on `--bg` or `--surface`, never on `--control` (4.4:1 in light mode and 4.1:1 in dark, below AA) and never as text on `--tint` (4.3:1 and 4.4:1).
 - `--control-hover` and `--line` share a value today but are separate roles; never merge them.
@@ -414,17 +417,17 @@ MDX-only components, for the occasional post that needs them:
 
 **Code blocks.** A bordered block (`--line`, `--r-lg`) on `--surface` with a 48px header bar: the language on the left (12/500 `--text-3`, the code fence's name as written, e.g. `ts`) and the Copy button on the right (fill `--bg` on the grey surface). A fence that names no language (a folder tree, say) has no header bar: no label and no Copy button. Code below: 14/1.7 mono, 16px vertical padding, 20px per line horizontally, horizontal scroll inside the block (focusable region with a label). Blank lines keep their height.
 
-**Syntax theme: minimal indigo.** Mostly neutral; indigo marks keywords and values. It reuses the site's colour tokens; only `--code-literal` is its own. Every colour is at least 4.5:1 on `--surface` in both themes (indigo-500 is excluded: 4.4 / 3.9).
+**Syntax theme: minimal accent.** Mostly neutral; the accent marks keywords and values. It reuses the site's colour tokens; only `--code-literal` is its own. Every colour is at least 4.5:1 on `--surface` in both themes (with indigo, 500 is excluded: 4.4 / 3.9).
 
 | Token | Light | Dark | Used for |
 |---|---|---|---|
 | `--text-2` | zinc-600 | zinc-400 | Everything not listed below |
-| `--accent` | indigo-600 | indigo-400 | `const`, `import`, `return`, `@media` |
-| `--code-literal` | indigo-800 | indigo-200 | Strings and numbers |
+| `--accent` | 600 or 700 | 400 | `const`, `import`, `return`, `@media` |
+| `--code-literal` | 800 | 200 | Strings and numbers |
 | `--text` | zinc-900 | zinc-100 | Functions, properties, tags |
 | `--text-3` | zinc-500, italic | zinc-450, italic | Comments |
 | `--text-3` | zinc-500 | zinc-450 | Punctuation and operators |
-| `--tint` | indigo-50 | indigo-950 | Highlighted lines, with a 2px `--accent` rule on the left |
+| `--tint` | 50 | 950 | Highlighted lines, with a 2px `--accent` rule on the left |
 
 On a highlighted line, comments and punctuation switch to `--text-2` (6.9:1; zinc-500 on indigo-50 is 4.3:1, below 4.5:1); keywords, literals and names already pass. The theme writes their colour as `var(--code-muted, var(--text-3))`, and the code block sets `--code-muted` on a highlighted line. Implementation: `src/lib/shiki-theme.ts`, a Shiki theme that maps token scopes straight to the colour tokens in the table above; `CodeBlock` styles lines and highlights. Highlight lines in posts with `// [!code highlight]` via `transformerNotationHighlight`. The language label comes from the code fence's language (Astro adds `data-language` to `pre`); map `pre` to a `CodeBlock` component that renders the header bar.
 
@@ -600,7 +603,7 @@ Every page must pass axe (WCAG 2.2 AA + best practice) in light and dark, at 128
   - **Search rows: the text wraps, the extras go.** Titles and summaries wrap onto as many lines as they need, never an ellipsis at any size: a truncated result is lost content. The icon tile is centred on the first two lines (title and summary) at every size: `align-self: start` with a top offset of half the difference between those two lines and the tile, from `rem` values so it grows with the text; a two-line row looks exactly as before, and a row that wraps further keeps its icon beside the title (a row with no summary keeps its tile centred). The date or size and the › on nested choices follow the same rule: one line as tall as the title and summary, so on a tall row the icon, the title, the date and the › all sit on the title's level. Below 20em the date (or size) moves under the summary as a third line (14px `--text-3`), so the title gets the row's full width beside the icon; the › stays on the right. A row with no summary (a topic and its post count) gets the same: the count goes under the title, and the icon is centred on both lines. Long words: below 20em only, titles and summaries get `hyphens: auto` (`lang="en"`), so a word too long for the line breaks with a hyphen; never on the email address, which keeps `overflow-wrap: anywhere` alone. The ↵ hint at the end of a row and the footer's key hints are hidden below 30em, and on touch screens at any size, where there's no Enter key to point to; the › on a row that opens more stays.
   - **Contact values and job bullets break anywhere** (`overflow-wrap: anywhere`), so a long address or path breaks across lines instead of running off the page or being cut.
 - **Scrollbar space is always reserved: `html { scrollbar-gutter: stable; }`.** With classic scrollbars (Windows, Linux, macOS set to "always show"), the page keeps room for its scrollbar whether or not it scrolls, so nothing shifts sideways between a short page and a long one, or when search or the photo viewer locks the page's scroll. No `padding-right` compensation: the gutter covers it. The search results list gets the same, so rows don't narrow when typing makes the list long enough to scroll. Overlay scrollbars (phones, macOS by default) take no space. Not `both-edges`: the column is centred in the space left, and a 15px offset is invisible.
-- **Site settings** (`src/site.config.ts`): options about the site itself, kept apart from the profile in `site.yaml` (facts about the author). Today one: `search` (default `true`). `search: false` removes the whole feature, not only the button: the header's search button, the ⌘K / Ctrl+K listener, the search dialog and its index, the shortcut script in `<head>` and `aria-keyshortcuts`; no page loads the search script (Astro still writes the file, unreferenced). Nothing the search offers is lost: its actions are all on Home. The base layout reads it and passes it down; no component reads it on its own (the accessibility script reads it to skip search's states). New site-wide options go here, never in the profile.
+- **Site settings** (`src/site.config.ts`): options about the site itself, kept apart from the profile in `site.yaml` (facts about the author). Two: `search` (default `true`) and `accent` (default `"indigo"`, §2.1: the accent palette, one of Tailwind's 17; anything else fails `astro check`). `search: false` removes the whole feature, not only the button: the header's search button, the ⌘K / Ctrl+K listener, the search dialog and its index, the shortcut script in `<head>` and `aria-keyshortcuts`; no page loads the search script (Astro still writes the file, unreferenced). Nothing the search offers is lost: its actions are all on Home. The base layout reads it and passes it down; no component reads it on its own (the accessibility script reads it to skip search's states). New site-wide options go here, never in the profile.
 - **Content collections: entries.** Every Home section but Writing is a folder of MDX files in `src/content/`, one per entry: `work/`, `projects/`, `speaking/`, `teaching/`, `education/`. The frontmatter holds the short fields; **the body is the description**, rendered with `render(entry)` and `<Content components={{ a: Link, ul: UnorderedList }} />` inside the Entry, so its links go through the same `Link` as a post's (a link to another site opens in a new tab and says so to screen readers) and its lists keep `role="list"`; everything else stays plain HTML. MDX only for that: **a description holds paragraphs, bulleted lists, bold, italic and links, nothing else**, and the build fails on anything more (a heading, a numbered list, code, an image, a quote, HTML or a component), naming the file (`src/lib/mdast-entry-description.ts`). No underline: on this site an underline means a link. Every entry can set `cv: false` (default `true`) to stay on the site only, left out of the CV PDF and `/cv.md` (`onCv()` in `src/lib/cv.ts`, used by both). The profile (name, role, place, contact, About, and `skills`, the CV's groups of skills, each a label and one line) stays in `site.yaml`.
   - **Three shapes, one set of shared fields** (`src/content.config.ts`): every entry has a `title`, an optional `subtitle` (the grey line), and optionally 1–3 `images` (`{ src, alt }`) **or** an `attachment` (`{ href, title?, image?, site? }`), never both. Projects, talks and courses have one `date` and an optional `link`; jobs have `start`, `end` and a required `place`, and no `link`; education has `start`, `end` and an optional `link`. Dates are `YYYY` or `YYYY-MM`; `end` can be `now`. The schemas are `.strict()`, so a field a section doesn't have (an `end` on a talk) fails the build, and so do four photos, photos with an attachment, and an end before its start.
   - **Order:** newest first, by `start` (Work, Education) or `date`, then by title; give a month (`2026-10`) to order entries from the same year.
