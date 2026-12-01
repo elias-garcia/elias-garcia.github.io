@@ -15,9 +15,6 @@ home:
   # Beside it, when the profile is open to work.
   openToWork: Open to work
   allPosts: All posts
-  # A degree on the CV; {title} and {school} are the entry's title and grey
-  # line.
-  degree: "{title} at {school}"
   # The end of a range of years that hasn't ended.
   present: Now
   # The work section's title in the Markdown CV.
