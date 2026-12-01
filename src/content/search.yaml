@@ -11,10 +11,9 @@ search:
   clear: Clear
   results: Results
   goTo: Go to
-  # One line for each section the site can have, by its path.
-  sections:
-    /: About me, work experience, talks and contact
-    /writing: All posts
+  # Writing's row says where it leads, not what it holds, unlike its
+  # intro, which the other rows use.
+  writingLine: All posts
   actions: Actions
   email: Send me an email
   cv:
