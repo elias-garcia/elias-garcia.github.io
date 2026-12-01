@@ -34,7 +34,7 @@ h1, h2, h3, p, ul { margin: 0; }
 
 /* header: photo, name, one line of who and where */
 .head { display: flex; align-items: center; gap: var(--s-16); padding-bottom: var(--s-24); border-bottom: 0.5pt solid var(--line); }
-.photo { width: 40pt; height: 40pt; /* the site's 64 step: the height of the name and role line beside it */ border-radius: 50%; object-fit: cover; flex: none; display: block; }
+.photo { width: 40pt; height: 40pt; /* the site's 64 step: about the height of the name and role line beside it (41.5pt) */ border-radius: 50%; object-fit: cover; flex: none; display: block; }
 .who { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
 h1 { font-size: 20pt; line-height: var(--lh-display); font-weight: 600; letter-spacing: -0.02em; }  /* the site's display size (32px) */
 .role { color: var(--text-2); }
@@ -62,7 +62,7 @@ h3 { font-size: 10pt; font-weight: 500; line-height: var(--lh-title); }
 h3 + .pos, h3 + .meta { margin-top: var(--s-4); }  /* 4 from a title to its second line, as on the site */
 .pos { color: var(--text); font-weight: 500; line-height: var(--lh-title); }  /* the job title: text colour at 500, below the company at 600; it's what recruiters scan for */
 h3 .lk { color: var(--text-2); font-weight: 400; }  /* an address on the title line, after the title */
-.st { color: var(--text-2); font-weight: 400; }
+.st { color: var(--text-3); font-weight: 400; }  /* how and where (Remote, On-site, A Coruña): metadata, light grey like the dates, as on Home */
 .job + .job { margin-top: var(--s-8); }  /* 24 between jobs, about one blank line: the section's 16 plus 8 */
 ul { margin-top: var(--s-12); padding-left: var(--s-16); color: var(--text-2); display: flex; flex-direction: column; gap: var(--s-4); }  /* bullets at 1.5: resume guides put leading at 120-145% and call more than 1.5 too wide */
 li::marker { color: var(--text-3); }
