@@ -61,8 +61,8 @@ Experience
 2018 – 2019      Netex Learning · On-site, A Coruña
                  Lead Frontend Engineer
 
-                    Led the 4-engineer Angular team behind learningCloud (now Netex Cloud), an online
-                    learning platform with over 6 million users, and made it multilingual and accessible.
+                    Led the 4-engineer Angular team behind contentCloud, the authoring tool of Netex's
+                    learning platform (over 6 million users), and made it multilingual and accessible.
                     Introduced product analytics with the product manager and an external analytics
                     firm: custom Google Tag Manager events to track usage and guide decisions.
                     Started a shared component library on Angular Material, adopted company-wide.
