@@ -9,10 +9,10 @@
 
 About
 
-I’m a software engineer with 9 years of experience, mostly on the frontend, side by side with product
-and design. I like owning a feature from the first sketch to production, so in most roles I’ve also built the
+I'm a software engineer with 9 years of experience, mostly on the frontend, side by side with product
+and design. I like owning a feature from the first sketch to production, so in most roles I've also built the
 backend services and data behind it. Over the last 6 years, in Web3, I moved into technical leadership,
-mentoring engineers while staying hands-on. These days I’m focused on AI agents across the
+mentoring engineers while staying hands-on. These days I'm focused on AI agents across the
 development pipeline: design, implementation, code review and shipping.
 
 
@@ -45,7 +45,7 @@ Experience
                     teams through integration and represented it at conferences and hackathons.
 
                   Polygon zkEVM, an Ethereum scaling network:
-                    Led its open-source bridge UI and a cross-team effort to unify Polygon’s products in
+                    Led its open-source bridge UI and a cross-team effort to unify Polygon's products in
                     one interface, extending the bridge to any EVM network and the wallet to zkEVM.
 
                   Hermez, a payments rollup acquired by Polygon:
