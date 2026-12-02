@@ -54,7 +54,7 @@ And the text continues after it.
 
 ## Code
 
-Code blocks show their language and a Copy button. The syntax theme is mostly neutral: keywords in indigo, values in a deeper indigo, names in the text colour, and comments and punctuation in grey. Highlighted lines get a light indigo background and a rule on the left.[^2]
+Code blocks show their language and a Copy button. The syntax theme is mostly neutral: keywords in the accent colour, values in a deeper shade of it, names in the text colour, and comments and punctuation in grey. Highlighted lines get a light tint of the accent and a rule on the left.[^2]
 
 ```ts
 import { defineCollection, z } from 'astro:content';
@@ -84,11 +84,11 @@ open http://localhost:4321/writing/prose
 
 Tables sit in a bordered box that scrolls sideways on narrow screens. Numbers align to the right.
 
-| Token | Light | Dark | Contrast |
-|---|---|---|--:|
-| `--accent` | indigo-600 | indigo-400 | 6.2 / 5.7 |
-| `--code-literal` | indigo-800 | indigo-200 | 9.6 / 11.9 |
-| `--text-3` | zinc-500 | zinc-400 | 4.6 / 6.8 |
+| Token | Use | Pixels |
+|---|---|--:|
+| `--space-2` | Between list items in a post | 8 |
+| `--space-4` | Between paragraphs | 16 |
+| `--space-12` | Above a heading in a post | 48 |
 
 ## Images
 
@@ -98,11 +98,17 @@ Tables sit in a bordered box that scrolls sideways on narrow screens. Numbers al
 
 </Figure>
 
+An image that isn't ready yet can hold its place with a placeholder, which says what will go there.
+
+<Figure caption="A placeholder keeps the layout while the image is on its way." placeholder="Diagram: a post's arrival, block by block" />
+
 ## MDX extras
 
-Two components that Markdown alone doesn't produce, for the occasional post that needs them.
+Components that Markdown alone doesn't produce, for the occasional post that needs them.
 
-<Note>A callout holds a side remark that matters more than a footnote. It is grey, not coloured: indigo stays reserved for state.</Note>
+<Note>A callout holds a side remark that matters more than a footnote. It is grey, not coloured: the accent stays reserved for state.</Note>
+
+<EasingDemo caption="The same distance in the same time: linear moves at one speed, ease-out starts fast and settles." />
 
 <details>
 <summary>A collapsible section</summary>
