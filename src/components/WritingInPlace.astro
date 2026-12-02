@@ -1,0 +1,21 @@
+---
+// Moving between Writing pages only changes the list, so the entrance doesn't
+// replay (DESIGN.md §2.5). Inline in <head> to run before the first render; an
+// arrival (data-arrive, set first by the base layout) plays instead. The
+// pattern matches writing/[...index].astro and writing/topics/[topic].astro.
+---
+
+<script is:inline>
+  {
+    const activation = window.navigation?.activation;
+    const from = activation?.from?.url;
+    if (
+      typeof from === "string" &&
+      activation.navigationType !== "reload" &&
+      !("arrive" in document.documentElement.dataset) &&
+      /^\/writing(\/topics\/[^/]+)?$/.test(new URL(from).pathname)
+    ) {
+      document.documentElement.dataset.inPlace = "";
+    }
+  }
+</script>

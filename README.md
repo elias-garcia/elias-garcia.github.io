@@ -1,1 +1,122 @@
-## elias.garcia.github.io
+# eliasgarcia.dev
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/home-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset=".github/readme/home-light.png">
+  <img src=".github/readme/home-light.png" alt="The home page of the site: a photo, a name, a short About and a list of jobs, in one column." width="840">
+</picture>
+
+The personal site of Elías García: a CV on the home page and a blog. Built with [Astro](https://astro.build) as a static site, with TypeScript, MDX and plain CSS.
+
+## Requirements
+
+- Node 26
+- Google Chrome, which prints the CV to PDF during the build
+
+## Getting started
+
+```sh
+npm install
+npm run cv   # prints public/cv.pdf, which the dev server needs once
+npm run dev
+```
+
+## Commands
+
+| Command            | What it does                                                                            |
+| ------------------ | --------------------------------------------------------------------------------------- |
+| `npm run dev`      | Starts the dev server                                                                   |
+| `npm run build`    | Writes the accent, fetches link previews, type-checks, prints the CV and builds `dist/` |
+| `npm run accent`   | Writes the accent palette's colours into `tokens.css`; commit what it changes           |
+| `npm run previews` | Fetches the link cards' title, image and site from their pages; commit what it changes  |
+| `npm run cv`       | Prints the CV to `public/cv.pdf`; fails if it passes two pages                          |
+| `npm run format`   | Formats with Prettier                                                                   |
+| `npm run lint`     | Lints with ESLint                                                                       |
+| `npm test`         | Runs the unit tests                                                                     |
+| `npm run html`     | Validates the built pages                                                               |
+| `npm run a11y`     | Checks every page and state with axe, in both themes                                    |
+
+Before pushing, run `npm run format && npm run lint && npm test && npm run build && npm run html`, and `npm run a11y` when the change touches what a visitor sees.
+
+## Where things live
+
+- `src/content/`: all content.
+  - `profile.yaml`: the profile.
+  - `work/`, `projects/`, `speaking/`, `teaching/`, `education/`: Home's sections, one MDX file per entry.
+  - `writing/`: the blog's posts.
+  - `interface/`: the interface's text, one file per part of the site.
+- `src/assets/`: images used by entries and posts.
+- `src/site.config.ts`: site settings.
+- `DESIGN.md`: the design's rules. The design itself is a canvas, linked at the top of that file.
+- `CLAUDE.md`: the engineering rules, with the styling rules in `.claude/rules/styles.md`.
+
+## Editing the profile
+
+Everything about you on the site comes from `profile.yaml`:
+
+- `name`, `role`, `city`, `country` (a two-letter code, like `PT`) and `timezone`.
+- `openToWork`: shows "Open to work" on Home.
+- `about`: About's paragraphs, on Home and in the CV.
+- `skills`: groups of skills, each a `label` and one line of `text`. Only the CV shows them.
+- `contact`: the links on Home and in the CV. Search uses the email one, so keep a `mailto:` link.
+
+Use straight apostrophes (`'`) here and in Home's entries: the CV prints them, and the build fails if a curly one reaches the PDF, where it reads as a different character.
+
+## Adding a Home entry
+
+Add an MDX file to the section's folder. The frontmatter holds the facts and the body is the description.
+
+```mdx
+---
+date: 2024-02 # work and education use start and end instead; end can be "now"
+title: Talk title
+subtitle: Event, city # the grey line under the title
+link: https://example.com/talk # optional
+images: # optional: 1 to 3 photos, or one link card (attachment), never both
+  - src: ../../assets/photo.jpg
+    alt: What the photo shows
+---
+
+The description: paragraphs, bulleted lists, **bold**, _italic_ and links.
+```
+
+- Work entries also need `place` ("Remote", "On-site, A Coruña") and take no `link`.
+- A description with anything else (a heading, a numbered list, code) fails the build.
+- A link card is `attachment: { href: https://… }`; run `npm run previews` to fetch its title and image.
+- `cv: false` keeps an entry on the site but out of the CV. The CV must fit two pages and is full, so a new entry may need it, or something else shortened.
+- A section with no entries isn't shown.
+
+## Writing a post
+
+Add an MDX file to `writing/`. Its name is the post's address: `rebuilding-this-site.mdx` is `/writing/rebuilding-this-site`.
+
+```mdx
+---
+title: Rebuilding this site
+description: One sentence, shown under the title and in search.
+date: 2026-12-01
+topic: Design engineering
+draft: true # shows only in npm run dev; remove it to publish
+---
+
+Markdown: headings, lists, tables, quotes, links, footnotes[^1] and code blocks.
+
+[^1]: Notes go to the end of the post.
+```
+
+- Besides Markdown, a post can use `<Figure caption="…">`, `<Note>` and `<Quote>`, and highlight a code line with `// [!code highlight]`.
+- `prose.mdx` is a draft with every element a post can use: open `/writing/prose` in `npm run dev`.
+- Topics aren't case sensitive.
+- The reading time, the RSS feed, the share image and the post's Markdown copy are made at build time.
+- Writing appears in the header and on Home with the first published post.
+
+## Site settings
+
+In `src/site.config.ts`:
+
+- `search` (on by default): the search button, ⌘K and the search dialog. Off, they're left out of the build; with no published posts as well, there's no header at all, since it would only hold the logo.
+- `accent` (`"indigo"` by default): the accent colour, any of Tailwind's 17 colour palettes (`"emerald"`, `"rose"`…). The build writes its shades into `tokens.css` and draws the logo, the favicon, the app icons and the share images in it. Run `npm run accent` to see a change in `npm run dev`.
+
+## Deploying
+
+GitHub Actions runs every check on each pull request and on `main`, then deploys to Vercel: a preview for a pull request, production for `main`. Vercel only hosts what GitHub Actions builds: its own builds can't run Chrome, so its Git deploys are off (`vercel.json`).

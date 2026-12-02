@@ -1,0 +1,10 @@
+# The designer's file, kept as written (Prettier would realign its tables).
+DESIGN.md
+.agents/
+.claude/
+public/
+dist/
+.astro/
+package-lock.json
+skills-lock.json
+src/content/
