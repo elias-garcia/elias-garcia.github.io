@@ -484,6 +484,7 @@ Two templates, on the canvas's Generated files page: one image for the site and 
 - **Site:** the photo, 40px from the name (84 · 600) over the role (44, secondary text), 8px apart. The photo is as tall as the text beside it, whatever size and number of lines the name ends up with: 160px beside a one-line name at 84, 142px beside a one-line name at 68, 217px beside two lines at 68.
 - **Post:** the title (84 · 600, balanced) and, 24px below, the description (44, secondary text), at most two lines. Nothing else.
 - **Long content:** a name or title that doesn't fit steps down to 68px; a name may take two lines, a title three. Anything still too long ends in an ellipsis, which never clips the letters that hang below the line.
+- **Alt text:** the text the image shows: "{name}, {role}" for the site, "{title}: {description}" for a post.
 
 ### CV PDF (`/cv.pdf`)
 The PDF in the Download CV menu. Printed from a page built from the collections on every build, never edited by hand: 2 A4 pages. The canvas's CV PDF board shows it.
