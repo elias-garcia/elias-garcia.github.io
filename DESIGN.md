@@ -481,7 +481,7 @@ Back link + Copy page, title (display), metadata line, then the article (max 640
 
 ### Share images (Open Graph, 1200×630)
 Two templates, on the canvas's Generated files page: one image for the site and one per post, generated at build time. Always the dark theme, whatever the visitor's. 80px padding; the content sits at the left padding, centred in the card's height, so it stays clear of the bottom fifth, where X lays a label over the image. No logo, no domain and no time-sensitive status: the platforms print the domain themselves.
-- **Site:** the photo, 40px from the name (84 · 600) over the role (44, secondary text), 8px apart. The photo is as tall as the text beside it: 160px beside a one-line name, 216px beside two lines.
+- **Site:** the photo, 40px from the name (84 · 600) over the role (44, secondary text), 8px apart. The photo is as tall as the text beside it, whatever size and number of lines the name ends up with: 160px beside a one-line name at 84, 142px beside a one-line name at 68, 217px beside two lines at 68.
 - **Post:** the title (84 · 600, balanced) and, 24px below, the description (44, secondary text), at most two lines. Nothing else.
 - **Long content:** a name or title that doesn't fit steps down to 68px; a name may take two lines, a title three. Anything still too long ends in an ellipsis, which never clips the letters that hang below the line.
 
