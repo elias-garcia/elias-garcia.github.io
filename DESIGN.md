@@ -54,7 +54,7 @@ The **zinc** palette and one **accent** palette only, plus one step of our own (
 | `--viewer-control` | white at 12% | white at 12% | Phone viewer round buttons |
 | `--viewer-dot` | white at 32% | white at 32% | Phone viewer inactive dots (decorative) |
 
-**The accent palette is the site setting `accent`** (`src/site.config.ts`); indigo is the default. It is one of the 17 colour palettes of Tailwind's colour table (red, orange, amber, yellow, lime, green, emerald, teal, cyan, sky, blue, indigo, violet, purple, fuchsia, pink, rose); the neutrals stay zinc. The accent rows above and `--code-literal` (800 light, 200 dark; under Code blocks) are steps of that palette. The logo, the favicon, the app icons and the share images follow them.
+**The accent palette is the site setting `accent`** (`src/site.config.ts`); indigo is the default. It is one of the 17 colour palettes of Tailwind's colour table (red, orange, amber, yellow, lime, green, emerald, teal, cyan, sky, blue, indigo, violet, purple, fuchsia, pink, rose); the neutrals stay zinc. The accent rows above and `--code-literal` (800 light, 200 dark; under Code blocks) are steps of that palette. The logo, the favicon and the app icons follow them.
 
 Rules:
 - **The light accent step:** 600 when it reaches 4.5:1 as text on `--bg`, on `--surface` and on `--tint`, which accent text sits on (links, code on a code block, the selected chip); otherwise 700. With Tailwind 4.3.5 that is 600 for blue, indigo, violet and purple and 700 for the others. The build fails if neither step passes. Every palette then reads: the light accent at least 4.7:1, the dark accent (400) at least 5.6:1 on `--bg` and `--surface` and 5.1:1 on its tint, the code literals at least 6.5:1.
@@ -480,7 +480,10 @@ Back link + Copy page, title (display), metadata line, then the article (max 640
 - **Browser title:** "Page not found · {name}", like the other pages' titles (§7). No separate search on the page: the header search (⌘K) is enough.
 
 ### Share images (Open Graph, 1200×630)
-Two templates, on the canvas's share-image boards. Always light theme. Top: logo (+ "{name} · Writing" on posts); middle: photo + name + title, or the post title at 72px; bottom: details on the left, the profile's domain on the right, dots spaced 16px. No time-sensitive status on them. One per post, generated at build time.
+Two templates, on the canvas's Generated files page: one image for the site and one per post, generated at build time. Always the dark theme, whatever the visitor's. 80px padding; the content sits at the left padding, centred in the card's height, so it stays clear of the bottom fifth, where X lays a label over the image. No logo, no domain and no time-sensitive status: the platforms print the domain themselves.
+- **Site:** the photo, 40px from the name (84 · 600) over the role (44, secondary text), 8px apart. The photo is as tall as the text beside it: 160px beside a one-line name, 216px beside two lines.
+- **Post:** the title (84 · 600, balanced) and, 24px below, the description (44, secondary text), at most two lines. Nothing else.
+- **Long content:** a name or title that doesn't fit steps down to 68px; a name may take two lines, a title three. Anything still too long ends in an ellipsis, which never clips the letters that hang below the line.
 
 ### CV PDF (`/cv.pdf`)
 The PDF in the Download CV menu. Printed from a page built from the collections on every build, never edited by hand: 2 A4 pages. The canvas's CV PDF board shows it.
@@ -563,7 +566,7 @@ The page first, then the site: "Writing · {name}", "{post title} · {name}" (th
 ## 8. Empty sections and large text
 
 - **Empty sections: build only what has content.** There are no empty states. A Home section with no entries isn't built (its heading included). **Writing** exists when there's at least one published post (drafts don't count; in `npm run dev` they do).
-  - **A missing Writing takes with it:** its Home section and "All posts" link, its header nav item, its index and topic pages and every post page, its search results group, "Go to" row and topic suggestions, the Subscribe link, and its entries in the 404 suggestions, the sitemap and the site's share image.
+  - **A missing Writing takes with it:** its Home section and "All posts" link, its header nav item, its index and topic pages and every post page, its search results group, "Go to" row and topic suggestions, the Subscribe link, and its entries in the 404 suggestions and the sitemap.
   - **The RSS feed stays** at `/rss.xml` even with no posts: an empty channel is valid, so anyone subscribed never hits an error.
   - **No nav without Writing** (see Header).
 - **OS text size:** the base layout opts in with `<meta name="text-scale" content="scale">` (Chrome and Edge 146+; other browsers ignore it), so text follows the reader's system text size. At 200% text on a 320px phone nothing is clipped and the page doesn't scroll sideways (code blocks and the talk photos keep their own scrolling). Never set a font size on `html` or `:root`. Three layouts switch with `em` breakpoints, which follow the reader's text size (a 390px phone is 24.4em at the default size and 12.2em at 200%):
