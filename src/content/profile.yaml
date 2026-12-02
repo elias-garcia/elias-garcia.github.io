@@ -7,7 +7,7 @@ profile:
   openToWork: true
   about:
     - "I'm a software engineer with 9 years of experience. Most of my work has been on the frontend, side by side with product and design, but I usually own features from idea to production, including the backend services and data behind them. Over the last 6 years, in Web3, I've moved into technical leadership, mentoring engineers while staying hands-on."
-    - "More recently, I've been working on agentic engineering, designing workflows where AI coding agents take a task from an issue to a reviewed pull request without lowering the quality of what reaches production."
+    - "More recently, I've been exploring agentic engineering, designing workflows where AI agents cover the development cycle, turning a team conversation into an issue and the issue into tested, reviewed code."
   # Only the CV (PDF and /cv.md) shows these.
   skills:
     - label: Frontend
