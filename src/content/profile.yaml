@@ -1,10 +1,12 @@
 profile:
   name: Elías García
   role: Software engineer
-  city: Porto
-  country: PT
-  timezone: Europe/Lisbon
+  city: A Coruña
+  country: ES
+  timezone: Europe/Madrid
   openToWork: true
+  # Home's description in search results and shares.
+  description: "I'm a software engineer with 9 years of experience, the last 6 as a tech lead in Web3. Now I'm focused on how AI agents change the way we build software."
   about:
     - "I'm a software engineer with 9 years of experience. Most of my work has been on the frontend, side by side with product and design, but I usually own features from idea to production, including the backend services and data behind them. Over the last 6 years, in Web3, I've moved into technical leadership, mentoring engineers while staying hands-on."
     - "More recently, I've been exploring agentic engineering, designing workflows where AI agents cover the development cycle, turning a team conversation into an issue and the issue into tested, reviewed code."
